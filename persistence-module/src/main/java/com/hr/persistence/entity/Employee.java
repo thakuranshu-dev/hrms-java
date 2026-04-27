@@ -41,5 +41,5 @@ public class Employee {
 
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
-  private EmployeeStatus status;
+  private EmployeeStatus status = EmployeeStatus.ACTIVE;
 }

@@ -14,6 +14,9 @@ public class EmployeeMapper {
     dto.setDob(entity.getDob());
     dto.setDoj(entity.getDoj());
     dto.setStatus(entity.getStatus().toString());
+//    dto.setStatus(entity.getStatus() != null ?
+//            EmployeeStatus.valueOf(entity.getStatus().toUpperCase()) :
+//            EmployeeStatus.ACTIVE);
     return dto;
   }
 

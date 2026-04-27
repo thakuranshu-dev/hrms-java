@@ -8,6 +8,7 @@ import com.hr.employee.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -23,6 +24,7 @@ public class EmployeeController {
     this.employeeService = employeeService;
   }
 
+  @PreAuthorize("hasRole('ADMIN')")
   @GetMapping
 //  public String hello() {
 //    return "Hello from HR Management Platform";
@@ -36,6 +38,7 @@ public class EmployeeController {
     return ResponseEntity.ok(employeeResponses);
   }
 
+  @PreAuthorize("hasAnyRole('ADMIN','HR')")
   @PostMapping
   public ResponseEntity<EmployeeResponse> createEmployee(
           @Valid @RequestBody EmployeeRequest request ){
@@ -45,6 +48,17 @@ public class EmployeeController {
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
+  @PreAuthorize("hasAnyRole('ADMIN','HR')")
+  @PutMapping("/{id}")
+  public ResponseEntity<EmployeeResponse> updateEmployee(@PathVariable Integer id,
+          @Valid @RequestBody EmployeeRequest request ){
+    Employee employee = employeeService.updateEmployee(id, request);
+    EmployeeResponse response = EmployeeMapper.toDTO(employee);
+
+    return ResponseEntity.status(HttpStatus.OK).body(response);
+  }
+
+  @PreAuthorize("hasRole('USER')")
   @GetMapping("/{id}")
   public ResponseEntity<EmployeeResponse> getEmployeeById(
           @PathVariable Integer id ){
@@ -52,4 +66,12 @@ public class EmployeeController {
 
     return ResponseEntity.ok(EmployeeMapper.toDTO(employee));
   }
+
+  @PreAuthorize("hasRole('ADMIN')")
+  @DeleteMapping("/{id}")
+  public String deleteEmployee(@PathVariable Integer id){
+    employeeService.deleteEmployee(id);
+    return "Employee - "+ id +" is deleted!";
+  }
+
 }

@@ -53,12 +53,12 @@ public class EmployeeServiceImpl implements EmployeeService {
   }
 
   @Override
-  public Employee updateEmployee(Integer id, Employee emp) {
+  public Employee updateEmployee(Integer id, EmployeeRequest emp) {
     return null;
   }
 
   @Override
-  public Employee deleteEmployee(Integer id) {
-    return null;
+  public void deleteEmployee(Integer id) {
+    
   }
 }
