@@ -10,20 +10,20 @@ import java.util.Date;
 
 @Data
 public class EmployeeRequest {
-  @NotBlank
+  @NotBlank(message = "First name is required")
   private String firstName;
 
-  @NotBlank
+  @NotBlank(message = "Last Name is required")
   private String lastName;
 
-  @Email
-  @NotBlank
+  @Email(message = "Invalid email")
+  @NotBlank(message = "Email is required")
   private String email;
 
-  @NotNull
+  @NotNull(message = "Date of Birth is required")
   private Date dob;
 
-  @NotNull
+  @NotNull(message = "Date of Joining is required")
   private Date doj;
 
   private EmployeeStatus status;

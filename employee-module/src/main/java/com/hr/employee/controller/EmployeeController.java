@@ -69,7 +69,8 @@ public class EmployeeController {
 
   @PreAuthorize("hasRole('ADMIN')")
   @DeleteMapping("/{id}")
-  public String deleteEmployee(@PathVariable Integer id){
+  public String deleteEmployee(
+          @PathVariable Integer id){
     employeeService.deleteEmployee(id);
     return "Employee - "+ id +" is deleted!";
   }
