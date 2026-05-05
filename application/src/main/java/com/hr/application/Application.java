@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
 @ComponentScan(basePackages = {
-       "com.hr",
         "com.hr.employee",
-        "com.he.persistence",
-        "com.hr.auth"
+        "com.hr.persistence",
+        "com.hr.auth",
+        "com.hr.attendance"
 })
-@EnableJpaRepositories(basePackages = {"com.hr.employee.repository", "com.hr.persistence.repository", "com.hr.auth.repository"})
-@EntityScan(basePackages = {"com.hr.employee.entity", "com.hr.persistence.entity"})
+@EnableJpaRepositories(basePackages = {"com.hr.persistence.repository"})
+@EntityScan(basePackages = {"com.hr.persistence.entity"})
 @RestController
 public class Application {
   public static void main(String[] args) {

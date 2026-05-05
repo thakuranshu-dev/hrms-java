@@ -7,7 +7,7 @@ import com.hr.persistence.entity.Employee;
 public class EmployeeMapper {
   public static EmployeeResponse toDTO(Employee entity){
     EmployeeResponse dto = new EmployeeResponse();
-    dto.setEmployeeId(entity.getEmpId());
+    dto.setEmployeeId(entity.getId());
     dto.setFirstName(entity.getFirstName());
     dto.setLastName(entity.getLastName());
     dto.setEmail(entity.getEmail());
@@ -22,7 +22,7 @@ public class EmployeeMapper {
 
   public static Employee toEntity(EmployeeResponse dto){
     Employee entity = new Employee();
-    entity.setEmpId(dto.getEmployeeId());
+    entity.setId(dto.getEmployeeId());
     entity.setFirstName(dto.getFirstName());
     entity.setLastName(dto.getLastName());
     entity.setEmail(dto.getEmail());

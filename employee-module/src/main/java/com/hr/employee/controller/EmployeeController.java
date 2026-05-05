@@ -26,9 +26,6 @@ public class EmployeeController {
 
   @PreAuthorize("hasRole('ADMIN')")
   @GetMapping
-//  public String hello() {
-//    return "Hello from HR Management Platform";
-//  }
   public ResponseEntity<List<EmployeeResponse>> getEmployees(){
     List<Employee> employees = employeeService.getEmployees();
     List<EmployeeResponse> employeeResponses = employees.stream()
