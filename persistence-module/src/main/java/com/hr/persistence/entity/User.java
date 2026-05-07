@@ -34,4 +34,8 @@ public class User {
           inverseJoinColumns = @JoinColumn(name = "role_id")
   )
   private Set<Role> roles;
+
+  @OneToOne(optional = true)
+  @JoinColumn(name = "employee_id", unique = true)
+  private Employee employee;
 }

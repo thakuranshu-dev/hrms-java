@@ -22,21 +22,21 @@ public class AttendanceController {
     return ResponseEntity.ok("Attendance API is running");
   }
 
-  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('EMPLOYEE')and @securityService.isSelf(authentication, #empId))")
+  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('USER')and @securityService.isSelf(authentication, #empId))")
   @PostMapping("/checkin/{empId}")
   public AttendanceResponse checkIn(@PathVariable Integer empId){
     System.out.println("Check In Hit");
     return attendanceService.checkIn(empId);
   }
 
-  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('EMPLOYEE') and @securityService.isSelf(authentication, #empId))")
+  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('USER') and @securityService.isSelf(authentication, #empId))")
   @PostMapping("/checkout/{empId}")
   public AttendanceResponse checkOut(@PathVariable Integer empId){
     System.out.println("Check Out Hit");
     return attendanceService.checkOut(empId);
   }
 
-  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('EMPLOYEE') and @securityService.isSelf(authentication, #empId))")
+  @PreAuthorize("hasAnyRole('ADMIN','HR') or (hasRole('USER') and @securityService.isSelf(authentication, #empId))")
   @GetMapping("/{empId}")
   public List<AttendanceResponse> getAttendance(@PathVariable Integer empId){
     System.out.println("Listing Attendance of: "+empId);
