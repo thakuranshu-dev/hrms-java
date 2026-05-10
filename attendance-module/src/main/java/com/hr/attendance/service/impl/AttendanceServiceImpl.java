@@ -23,6 +23,9 @@ public class AttendanceServiceImpl implements AttendanceService {
   private final AttendanceRepository attendanceRepository;
   private final EmployeeRepository employeeRepository;
 
+  private final double FULL_DAY_HOURS = 8.0;
+  private final double HALF_DAY_HOURS = 4.0;
+
   @Override
   public AttendanceResponse checkIn(Integer employeeId){
     Employee employee = employeeRepository.findById(employeeId)
@@ -50,7 +53,7 @@ public class AttendanceServiceImpl implements AttendanceService {
   public AttendanceResponse checkOut(Integer employeeId){
     LocalDate today = LocalDate.now();
     Attendance attendance = attendanceRepository.findByEmployeeIdAndDate(employeeId, today)
-            .orElseThrow(()->new ResourceNotFoundException("Check-in not found"));
+            .orElseThrow(()->new ResourceNotFoundException("Check-in not found for today"));
 
     if (attendance.getCheckOut() != null){
       throw new BadRequestException("Already checked out");
@@ -70,6 +73,15 @@ public class AttendanceServiceImpl implements AttendanceService {
 
     attendance.setWorkingHours(duration.toMinutes()/60.0);
 
+    /// Half-day or full-day status
+    if(duration.toHours() >= FULL_DAY_HOURS){
+      attendance.setAttendanceStatus(AttendanceStatus.PRESENT);
+    } else if(duration.toHours() >= HALF_DAY_HOURS){
+      attendance.setAttendanceStatus(AttendanceStatus.HALF_DAY);
+    }else{
+      attendance.setAttendanceStatus(AttendanceStatus.ABSENT);
+    }
+    
     attendanceRepository.save(attendance);
 
     return mapToResponse(attendance);
