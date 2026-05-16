@@ -55,7 +55,7 @@ public class EmployeeController {
     return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
-  @PreAuthorize("hasRole('USER')")
+  @PreAuthorize("hasRole('EMPLOYEE')")
   @GetMapping("/{id}")
   public ResponseEntity<EmployeeResponse> getEmployeeById(
           @PathVariable Integer id ){
