@@ -8,8 +8,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
+@Table(name="employees")
 @NoArgsConstructor
 @AllArgsConstructor
 @Setter
@@ -42,4 +45,11 @@ public class Employee {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private EmployeeStatus status = EmployeeStatus.ACTIVE;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "manager_id")
+  private Employee manager;
+
+  @OneToMany(mappedBy = "manager", fetch = FetchType.LAZY)
+  private Set<Employee> subordinates = new HashSet<>();
 }
