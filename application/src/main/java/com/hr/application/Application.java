@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
         "com.hr.employee",
         "com.hr.persistence",
         "com.hr.auth",
-        "com.hr.attendance"
+        "com.hr.attendance",
+        "com.hr.leave",
 })
 @EnableJpaRepositories(basePackages = {"com.hr.persistence.repository"})
 @EntityScan(basePackages = {"com.hr.persistence.entity"})

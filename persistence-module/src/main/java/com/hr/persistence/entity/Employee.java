@@ -3,6 +3,7 @@ package com.hr.persistence.entity;
 import com.hr.common.enums.EmployeeStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,10 +11,8 @@ import lombok.Setter;
 import java.util.Date;
 
 @Entity
-@NoArgsConstructor
-@AllArgsConstructor
-@Setter
-@Getter
+@Data
+@Table(name = "employees")
 public class Employee {
   @Column(name = "employee_id")
   @Id
