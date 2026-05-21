@@ -33,6 +33,7 @@
 		<module>persistence-module</module>
         <module>common-module</module>
         <module>attendance-module</module>
+        <module>leave-module</module>
     </modules>
 
     <scm>
